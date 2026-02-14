@@ -18,7 +18,7 @@ def run_usuarios_api():
             reload=True
         )
     except Exception as e:
-        print(f"❌ Error al iniciar API de Usuarios: {e}")
+        print(f"Error al iniciar API de Usuarios: {e}")
         sys.exit(1)
 
 
@@ -32,13 +32,13 @@ def run_pedidos_api():
             reload=True
         )
     except Exception as e:
-        print(f"❌ Error al iniciar API de Pedidos: {e}")
+        print(f" Error al iniciar API de Pedidos: {e}")
         sys.exit(1)
 
 
 if __name__ == "__main__":
     print("\n" + "="*60)
-    print("🍽️  SISTEMA DE GESTIÓN DE RESTAURANTE".center(60))
+    print(" SISTEMA DE GESTIÓN DE RESTAURANTE".center(60))
     print("Arquitectura Hexagonal".center(60))
     print("="*60 + "\n")
     
@@ -48,55 +48,52 @@ if __name__ == "__main__":
     
     try:
         # Iniciar ambos procesos
-        print("🚀 Iniciando servidores...\n")
+        print(" Iniciando servidores...\n")
         
         proceso_usuarios.start()
-        print("   ✅ API de Usuarios iniciada en puerto 8001")
+        print("    API de Usuarios iniciada en puerto 8001")
         
         proceso_pedidos.start()
-        print("   ✅ API de Pedidos iniciada en puerto 8002")
+        print("    API de Pedidos iniciada en puerto 8002")
         
         print("\n" + "-"*60)
-        print("📡 SERVIDORES ACTIVOS:")
+        print(" SERVIDORES ACTIVOS:")
         print("-"*60)
-        print("   👤 API Usuarios:")
+        print("    API Usuarios:")
         print("      • URL: http://localhost:8001")
         print("      • Documentación: http://localhost:8001/docs")
         print()
-        print("   📦 API Pedidos:")
+        print("    API Pedidos:")
         print("      • URL: http://localhost:8002")
         print("      • Documentación: http://localhost:8002/docs")
         print("-"*60)
-        print("\n⚠️  Presiona Ctrl+C para detener los servidores\n")
+        print("\n  Presiona Ctrl+C para detener los servidores\n")
         
-        # Esperar a que terminen (o Ctrl+C)
         proceso_usuarios.join()
         proceso_pedidos.join()
         
     except KeyboardInterrupt:
         print("\n\n" + "="*60)
-        print("🛑 DETENIENDO SERVIDORES...".center(60))
+        print(" DETENIENDO SERVIDORES...".center(60))
         print("="*60 + "\n")
         
-        # Terminar ambos procesos
         if proceso_usuarios.is_alive():
             proceso_usuarios.terminate()
-            print("   ⏹️  API de Usuarios detenida")
+            print("  API de Usuarios detenida")
             
         if proceso_pedidos.is_alive():
             proceso_pedidos.terminate()
-            print("   ⏹️  API de Pedidos detenida")
+            print("  API de Pedidos detenida")
         
-        # Esperar a que terminen completamente
         proceso_usuarios.join()
         proceso_pedidos.join()
         
         print("\n" + "="*60)
-        print("✅ SISTEMA DETENIDO CORRECTAMENTE".center(60))
+        print("SISTEMA DETENIDO CORRECTAMENTE".center(60))
         print("="*60 + "\n")
         
     except Exception as e:
-        print(f"\n❌ Error inesperado: {e}\n")
+        print(f"\n Error inesperado: {e}\n")
         if proceso_usuarios.is_alive():
             proceso_usuarios.terminate()
         if proceso_pedidos.is_alive():

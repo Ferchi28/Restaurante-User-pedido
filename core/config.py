@@ -28,7 +28,7 @@ class PedidoORM(Base):
     __tablename__ = "pedidos"
     
     id = Column(Integer, primary_key=True, index=True)
-    numero_pedido = Column(String(50), nullable=False, unique=True)
+    numero_pedido = Column(Integer, nullable=False, unique=True)  
     cliente = Column(String(100), nullable=False)
     total = Column(Float, nullable=False)
     estado = Column(String(50), default="pendiente")

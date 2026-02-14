@@ -1,12 +1,12 @@
 from pydantic import BaseModel, Field
 from typing import Optional
-from datetime import datetime
+from datetime import datetime, date
 
 
 class Pedido(BaseModel):
     """Entidad de dominio: Pedido"""
     id: Optional[int] = None
-    numero_pedido: str = Field(..., min_length=1, max_length=50)
+    numero_pedido: int = Field(..., gt=0) 
     cliente: str = Field(..., min_length=1, max_length=100)
     total: float = Field(..., gt=0)
     estado: str = Field(default="pendiente", max_length=50)
@@ -18,7 +18,7 @@ class Pedido(BaseModel):
 
 class PedidoCreate(BaseModel):
     """DTO para crear un pedido"""
-    numero_pedido: str = Field(..., min_length=1, max_length=50)
+    numero_pedido: int = Field(..., gt=0)  
     cliente: str = Field(..., min_length=1, max_length=100)
     total: float = Field(..., gt=0)
     estado: Optional[str] = Field(default="pendiente", max_length=50)
